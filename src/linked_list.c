@@ -123,26 +123,31 @@ void delete_node(int key)
     }
 }
 
-void free_list(){
+void free_list()
+{
     Node *p = head;
     head = NULL;
     Node *temp = NULL;
-    
-    while(p != NULL){
+
+    while (p != NULL)
+    {
         temp = p;
-        p = p -> next;
+        p = p->next;
         free(temp);
     }
 }
 
-int search_node(int key){
+int search_node(int key)
+{
     Node *p = head;
 
-    while(p != NULL){
-        if(p -> data == key){
-            return p -> data;
+    while (p != NULL)
+    {
+        if (p->data == key)
+        {
+            return p->data;
         }
-        p = p -> next;
+        p = p->next;
     }
 
     return -1;
